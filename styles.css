@@ -1,0 +1,228 @@
+:root {
+  --cielo: #e6eef6;
+  --papel: #fbfcfe;
+  --marino: #1d3557;
+  --oro: #a9822f;
+  --texto: #33445c;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--cielo);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 24px 16px;
+  font-family: "Jost", system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--texto);
+  background:
+    radial-gradient(circle at 50% 0%, #f4f8fc 0%, var(--cielo) 60%);
+}
+
+.tarjeta {
+  width: 100%;
+  max-width: 460px;
+  background: var(--papel);
+  border: 1px solid #cfdbe8;
+  outline: 1px solid var(--oro);
+  outline-offset: -10px;
+  padding: 56px 36px 44px;
+  text-align: center;
+}
+
+.portada {
+  animation: entrada 1.2s ease-out both;
+}
+
+.cruz {
+  position: relative;
+  width: 34px;
+  height: 52px;
+  margin: 0 auto 28px;
+}
+
+.cruz::before,
+.cruz::after {
+  content: "";
+  position: absolute;
+  background: var(--oro);
+}
+
+.cruz::before {
+  left: 50%;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  transform: translateX(-50%);
+}
+
+.cruz::after {
+  top: 30%;
+  left: 0;
+  width: 100%;
+  height: 3px;
+}
+
+.invita {
+  font-size: 1rem;
+  font-weight: 300;
+  max-width: 24ch;
+  margin: 0 auto 18px;
+}
+
+h1 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(3.4rem, 17vw, 4.8rem);
+  line-height: 1;
+  color: var(--marino);
+}
+
+.apellidos {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.7rem;
+  color: var(--oro);
+  margin-top: 6px;
+}
+
+.evento {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid #d9e3ee;
+}
+
+.fecha {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 12px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  color: var(--marino);
+}
+
+.dia {
+  font-size: 4.2rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.mes {
+  font-size: 1.6rem;
+  font-weight: 500;
+}
+
+.hora {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--marino);
+}
+
+.misa {
+  margin-top: 22px;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--oro);
+}
+
+.lugar {
+  margin-top: 2px;
+  font-size: 1.05rem;
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 13px 26px;
+  background: var(--marino);
+  color: #fff;
+  font-weight: 500;
+  font-size: 0.98rem;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: background 0.2s;
+}
+
+.boton:hover {
+  background: #2c4c7a;
+}
+
+.boton:focus-visible {
+  outline: 3px solid var(--oro);
+  outline-offset: 3px;
+}
+
+.familia {
+  margin-top: 44px;
+  padding-top: 36px;
+  border-top: 1px solid #d9e3ee;
+  display: grid;
+  gap: 28px;
+}
+
+h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--oro);
+  margin-bottom: 4px;
+}
+
+.grupo p {
+  font-size: 1.05rem;
+  color: var(--marino);
+}
+
+.cierre {
+  margin-top: 44px;
+  padding-top: 28px;
+  border-top: 1px solid #d9e3ee;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--marino);
+}
+
+@keyframes entrada {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portada {
+    animation: none;
+  }
+  .boton {
+    transition: none;
+  }
+}
+
+@media (min-width: 520px) {
+  body {
+    align-items: center;
+    padding: 40px 16px;
+  }
+  .tarjeta {
+    padding: 64px 48px 52px;
+  }
+}
